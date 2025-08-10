@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Huffman Compressor</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+</head>
+<body>
+  <div class="container">
+    <h1>Huffman Compressor</h1>
+    <form id="upload-form" action="/upload" method="POST" enctype="multipart/form-data">
+      <label for="upload-type">Choose upload type:</label>
+      <select id="upload-type" name="upload-type" onchange="toggleUploadOption()">
+        <option value="file">File</option>
+        <option value="folder">Folder</option>
+      </select>
+
+      <div id="file-upload" class="upload-option">
+        <input type="file" name="file" />
+      </div>
+
+      <div id="folder-upload" class="upload-option" style="display: none;">
+        <input type="file" name="folder" webkitdirectory directory multiple />
+      </div>
+
+      <input type="radio" name="action" value="compress" checked /> Compress
+      <input type="radio" name="action" value="decompress" /> Decompress
+      <button type="submit">Submit</button>
+    </form>
+    <div id="result"></div>
+  </div>
+
+  <script>
+    function toggleUploadOption() {
+      const uploadType = document.getElementById('upload-type').value;
+      const fileUpload = document.getElementById('file-upload');
+      const folderUpload = document.getElementById('folder-upload');
+
+      if (uploadType === 'file') {
+        fileUpload.style.display = 'block';
+        folderUpload.style.display = 'none';
+      } else {
+        fileUpload.style.display = 'none';
+        folderUpload.style.display = 'block';
+      }
+    }
+  </script>
+</body>
+</html>
